@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "org.project.patientmanagementservice.stubs";
+
+package patient;
+
+message GetPatientRequest {
+  int64 id = 1;
+}
+
+message PatientResponse {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+  string description_diagnostic = 4;
+}
+
+message CreatePatientRequest {
+  string name = 1;
+  string email = 2;
+  string description_diagnostic = 3;
+}
+
+message GetAllPatientsRequest {}
+
+message GetAllPatientsResponse {
+  repeated PatientResponse patients = 1;
+}
+
+message StreamPatientsRequest {
+  int32 count = 1;
+}
+
+service PatientService {
+  rpc GetPatientById(GetPatientRequest) returns (PatientResponse);
+  rpc CreatePatient(CreatePatientRequest) returns (PatientResponse);
+  rpc GetAllPatients(GetAllPatientsRequest) returns (GetAllPatientsResponse);
+  rpc GetPatientsStream(GetAllPatientsRequest) returns (stream PatientResponse);
+  rpc CreatePatientsStream(stream CreatePatientRequest) returns (GetAllPatientsResponse);
+  rpc PatientChat(stream CreatePatientRequest) returns (stream PatientResponse);
+}
